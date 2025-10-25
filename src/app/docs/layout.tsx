@@ -6,10 +6,12 @@ import { AnimatedGrid } from '@/components/animated-grid';
 import { MeshGradient } from '@/components/mesh-gradient';
 import { Logotype } from '@/components/logotype';
 import { RemoveThemeToggle } from '@/components/remove-theme-toggle';
+import { ScrollProgress } from '@/components/scroll-progress';
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
     <>
+      <ScrollProgress />
       <RemoveThemeToggle />
       <MeshGradient />
       <AnimatedGrid />

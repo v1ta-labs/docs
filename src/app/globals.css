@@ -1,6 +1,83 @@
 @import "tailwindcss";
 @import "fumadocs-ui/style.css";
 
+/* Code Block Enhancements */
+.highlighted {
+  background-color: rgba(42, 73, 48, 0.3);
+  border-left: 3px solid var(--primary);
+  display: block;
+  margin-left: -1rem;
+  margin-right: -1rem;
+  padding-left: calc(1rem - 3px);
+  padding-right: 1rem;
+}
+
+/* Line numbers for code blocks */
+code[data-line-numbers] {
+  counter-reset: line;
+}
+
+code[data-line-numbers] > .line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 1rem;
+  margin-right: 1.5rem;
+  text-align: right;
+  color: var(--text-tertiary);
+  opacity: 0.5;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Better focus states for accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Improve prose readability */
+.prose {
+  max-width: 75ch;
+}
+
+.prose p {
+  line-height: 1.7;
+}
+
+.prose li {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+/* Better table styling */
+.prose table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.prose th {
+  font-weight: 600;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  background-color: var(--elevated);
+  border-bottom: 2px solid var(--border);
+}
+
+.prose td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.prose tr:hover {
+  background-color: rgba(42, 73, 48, 0.1);
+}
+
 
 /* Responsive Grid Fix for Tailwind v4 */
 @media (min-width: 768px) {

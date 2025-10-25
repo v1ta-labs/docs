@@ -3,12 +3,15 @@ import type { Metadata } from 'next';
 import { DocsPage, DocsBody } from 'fumadocs-ui/page';
 import { notFound } from 'next/navigation';
 import { LLMCopyButton, ViewOptions } from '@/components/page-actions';
+import { Feedback } from '@/components/feedback';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
 import { Card, Cards } from 'fumadocs-ui/components/card';
 import { Callout } from 'fumadocs-ui/components/callout';
 import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
 import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 import { TypeTable } from 'fumadocs-ui/components/type-table';
+import { Edit } from 'lucide-react';
+import { buttonVariants } from 'fumadocs-ui/components/ui/button';
 
 export default async function Page(props: {
   params: Promise<{ slug?: string[] }>;
@@ -51,6 +54,9 @@ export default async function Page(props: {
           </div>
         ),
       }}
+      footer={{
+        enabled: true,
+      }}
     >
       <DocsBody>
         <h1>{page.data.title}</h1>
@@ -68,12 +74,32 @@ export default async function Page(props: {
           }}
         />
 
+        {/* Feedback */}
+        <div className="mt-12 pt-6 border-t border-fd-border">
+          <Feedback />
+        </div>
+
         {/* Edit/Share buttons */}
-        <div className="mt-12 pt-6 border-t border-fd-border flex justify-between items-center">
-          <div className="text-sm text-fd-muted-foreground">
-            {page.data.lastModified && (
-              <span>Last updated: {new Date(page.data.lastModified).toLocaleDateString()}</span>
-            )}
+        <div className="mt-6 pt-6 border-t border-fd-border flex flex-wrap gap-4 justify-between items-center">
+          <div className="flex items-center gap-4 flex-wrap">
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({
+                color: 'secondary',
+                size: 'sm',
+                className: 'gap-2',
+              })}
+            >
+              <Edit className="size-3.5" />
+              Edit on GitHub
+            </a>
+            <div className="text-sm text-fd-muted-foreground">
+              {page.data.lastModified && (
+                <span>Last updated: {new Date(page.data.lastModified).toLocaleDateString()}</span>
+              )}
+            </div>
           </div>
           <div className="flex items-center gap-2">
             <LLMCopyButton markdownUrl={markdownUrl} />

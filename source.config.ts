@@ -1,5 +1,9 @@
 import { defineDocs, defineConfig } from 'fumadocs-mdx/config';
-import { rehypeCodeDefaultOptions } from 'fumadocs-core/mdx-plugins';
+import {
+  rehypeCodeDefaultOptions,
+  remarkImage,
+} from 'fumadocs-core/mdx-plugins';
+import { transformerMetaHighlight } from '@shikijs/transformers';
 
 export const { docs, meta } = defineDocs({
   dir: 'content/docs',
@@ -12,7 +16,23 @@ export default defineConfig({
         light: 'github-light',
         dark: 'github-dark',
       },
-      transformers: rehypeCodeDefaultOptions.transformers,
+      defaultLanguage: 'typescript',
+      defaultColor: false,
+      transformers: [
+        ...(rehypeCodeDefaultOptions.transformers ?? []),
+        transformerMetaHighlight(),
+      ],
+      filterMetaString: (meta) => meta.replace(/filename="[^"]*"/, ''),
+      parseMetaString(meta) {
+        const filenameMatch = /filename="([^"]*)"/.exec(meta);
+        if (filenameMatch) {
+          return {
+            title: filenameMatch[1],
+          };
+        }
+        return {};
+      },
     },
+    remarkPlugins: [remarkImage],
   },
 });
